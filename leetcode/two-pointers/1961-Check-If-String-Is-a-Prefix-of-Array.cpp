@@ -7,6 +7,7 @@ public:
         for (int i = 0; i < m; i++) {
              t += words[i];
             if(s==t) return true;
+            if(t.length()>s.length()) return false;
         }
         return false;
     }
