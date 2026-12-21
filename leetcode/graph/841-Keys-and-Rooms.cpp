@@ -1,21 +1,26 @@
 class Solution {
 public:
     bool canVisitAllRooms(vector<vector<int>>& rooms) {
-            unordered_set<int>visited;
-            queue<int>q;
-            q.push(0);
-            visited.insert(0);
-            while(!q.empty()){
-                int curr = q.front();
-                q.pop();
-               
-                for(int x : rooms[curr]){
-                    if(visited.count(x)==0){
-                        q.push(x);
-                        visited.insert(x);
-                    }
+        int n = rooms.size();
+
+        set<int> s;
+        queue<int> q;
+
+        s.insert(0);
+        q.push(0);
+
+        while (!q.empty()) {
+            int i = q.front();
+            q.pop();
+
+            for (auto x : rooms[i]) {
+                if (s.find(x) == s.end()) {
+                    s.insert(x);
+                    q.push(x);
                 }
             }
-            return visited.size()==rooms.size();
+        }
+
+        return s.size() == n;
     }
 };
