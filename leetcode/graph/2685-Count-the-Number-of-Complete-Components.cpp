@@ -1,70 +1,48 @@
-class MyDSU {
-public:
-    vector<int> par, rank;
-
-    MyDSU(int n) {
-        par.resize(n);
-        rank.resize(n, 0);
-
-        for (int i = 0; i < n; i++)
-            par[i] = i;
-    }
-
-    int find(int x) {
-        if (x == par[x])
-            return x;
-
-        return par[x] = find(par[x]);
-    }
-
-    void unionSet(int x, int y) {
-        int ux = find(x);
-        int uy = find(y);
-
-        if (ux == uy)
-            return;
-
-        if (rank[ux] < rank[uy]) {
-            par[ux] = uy;
-        }
-        else if (rank[ux] > rank[uy]) {
-            par[uy] = ux;
-        }
-        else {
-            par[uy] = ux;
-            rank[ux]++;
-        }
-    }
-};
-
 class Solution {
 public:
     int countCompleteComponents(int n, vector<vector<int>>& edges) {
 
-        MyDSU my(n);
+        vector<vector<int>> adj(n);
+
         for (auto &x : edges) {
-            my.unionSet(x[0], x[1]);
+            int u = x[0], v = x[1];
+            adj[u].push_back(v);
+            adj[v].push_back(u);
         }
 
-        vector<int> nodes(n, 0);
-        vector<int> edge(n, 0);
-        for (int i = 0; i < n; i++) {
-            nodes[my.find(i)]++;
-        }
-        for (auto &x : edges) {
-            int root = my.find(x[0]);
-            edge[root]++;
-        }
-
+        vector<int> vis(n, 0);
         int ans = 0;
 
         for (int i = 0; i < n; i++) {
-            if (nodes[i] == 0)
+
+            if (vis[i])
                 continue;
 
-            int k = nodes[i];
+            queue<int> q;
+            q.push(i);
+            vis[i] = 1;
 
-            if (edge[i] == (k * (k - 1)) / 2)
+            int nof = 0;
+            int edge = 0;
+
+            while (!q.empty()) {
+                int node = q.front();
+                q.pop();
+
+                nof++;
+                edge += adj[node].size();
+
+                for (auto it : adj[node]) {
+                    if (!vis[it]) {
+                        vis[it] = 1;
+                        q.push(it);
+                    }
+                }
+            }
+
+            edge /= 2;
+
+            if (edge == (nof * (nof - 1)) / 2)
                 ans++;
         }
 
