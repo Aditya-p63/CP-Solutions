@@ -1,6 +1,6 @@
 class Solution {
   public:
-  int dp[100005+1][3][3];
+  int dp[100005+1][2][3];
     int f(vector<int> &prices, int idx, bool isbuy , int k) {
       if (idx == prices.size() || k==0) {
         return 0;
