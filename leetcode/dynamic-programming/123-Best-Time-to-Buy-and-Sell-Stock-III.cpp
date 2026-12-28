@@ -7,14 +7,13 @@ class Solution {
       }
       if(dp[idx][isbuy][k]!=-1) return dp[idx][isbuy][k];
       int profit = INT_MIN;
-      if (k > 0) {
         if (isbuy)
           profit =
               max(-prices[idx] + f(prices, idx + 1, 0,k), f(prices, idx + 1, 1,k));
         else
           profit =
               max(prices[idx] + f(prices, idx + 1, 1,k-1), f(prices, idx + 1, 0,k));
-      }
+      
       return dp[idx][isbuy][k] = profit;
     }
     int maxProfit(vector<int> &prices) {
