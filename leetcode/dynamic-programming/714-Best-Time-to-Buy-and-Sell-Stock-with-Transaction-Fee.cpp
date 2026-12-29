@@ -1,26 +1,22 @@
 class Solution {
 public:
-    int f(vector<int>& prices, int idx, bool isbuy, int k,
-          vector<vector<int>>& dp) {
-        if (idx == prices.size()) {
-            return 0;
-        }
-        if(dp[idx][isbuy]!=-1) return dp[idx][isbuy];
-
-        int profit = INT_MIN;
-        if (isbuy)
-            profit = max(-prices[idx] + f(prices, idx + 1, 0, k, dp),
-                         f(prices, idx + 1, 1, k, dp));
-        else
-            profit = max(prices[idx] + f(prices, idx + 1, 1, k, dp) - k,
-                         f(prices, idx + 1, 0, k, dp));
-        return dp[idx][isbuy]= profit;
-    }
     int maxProfit(vector<int>& prices, int k) {
         // code here
-        int n = prices.size();
-        vector<vector<int>> dp(n, vector<int>(2, -1));
-
-        return f(prices, 0, 1, k,dp);
+         int n = prices.size();
+        vector<vector<int>> dp(n+1, vector<int>(2, -1));
+        dp[n][0] = dp[n][1] = 0;
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = 0; j <= 1; j++) {
+                int profit = INT_MIN;
+                if (j)
+                    profit = max(-prices[i] + dp[i + 1][0]-k, dp[i+ 1][1]);
+                else
+                    profit = max(prices[i] + dp[i + 1][1], dp[i + 1][0]);
+                dp[i][j] = profit;
+            }
+        }
+        return dp [0] [1];
     }
 };
+
+// -k buy ya sell kisi bhi ek time pe apply kr skte hai 
