@@ -1,24 +1,17 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int n = nums.size();
-        sort(nums.begin(),nums.end());
-        long count = 0;
-        int i = 0 , j = 0;
-        while(j<n){
-            if(nums[i]==nums[j]){
+        int n = nums.size(), count = 1, ele = nums[0];
+        for(int i = 1; i < n; i++){
+            if(count==0){
+                ele = nums[i];
+                count = 1;
+            }
+            else if(nums[i]==ele){
                 count++;
-                if(count>(n/2)){
-                    return nums[i];
-                }
-                j++;
             }
-            else {
-                i = j;
-                count = 0;
-            }
-            
-        }        
-        return -1;
+            else count--;
+        }
+        return ele;
     }
 };
