@@ -12,6 +12,10 @@ public:
             }
             else count--;
         }
-        return ele;
+        count = 0;
+        for(int i = 0; i < n; i++){
+            if(ele==nums[i]) count++;
+        }
+        return count>n/2 ? ele : -1;
     }
 };
