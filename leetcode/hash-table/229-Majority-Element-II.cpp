@@ -1,28 +1,37 @@
 class Solution {
 public:
-   vector<int> majorityElement(vector<int>& nums) {
-        vector<int>ans;
-        int n = nums.size();
-         sort(nums.begin(),nums.end());
-        long count = 0;
-        int i = 0 , j = 0;
-        int last = INT_MAX;
-        while(j<n){
-            if(nums[i]==nums[j] ){
-                count++;
-                if(count>(n/3) && last!=nums[i]){
-                    ans.push_back(nums[i]);
-                    last = nums[i];
-                }
-                j++;
+    vector<int> majorityElement(vector<int>& nums) {
+        int n = nums.size(), count1 = 0, count2 = 0, ele = INT_MAX,
+            ele1 = INT_MAX;
+        for (int i = 0; i < n; i++) {
+            if (nums[i] == ele) {
+                count1++;
+            } else if (nums[i] == ele1) {
+                count2++;
+            } else if (count1 == 0) {
+                ele = nums[i];
+                count1 = 1;
+            } else if (count2 == 0) {
+                ele1 = nums[i];
+                count2 = 1;
+            } else {
+                count1--;
+                count2--;
             }
-            else {
-                i = j;
-                count = 0;
-            }
+        }
+        count1 = 0, count2 = 0;
+        for (int i = 0; i < n; i++) {
+            if (ele == nums[i])
+                count1++;
+            else if (ele1 == nums[i])
+                count2++;
+        }
+        vector<int> ans;
+        if (count1 > (n / 3))
+            ans.push_back(ele);
+        if (count2 > (n / 3))
+            ans.push_back(ele1);
 
-        }        
-    
         return ans;
     }
 };
